@@ -1,4 +1,4 @@
-#DAS - Data-Automated Speculation 
+# DAS - Data-Automated Speculation 
 
 ## About the project: 
 With this project we're looking to find out how information taken from IoTs can enrich the prediction of things that we could use to trade. 

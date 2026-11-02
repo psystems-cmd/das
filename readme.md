@@ -6,6 +6,9 @@ With this project we're looking to find out how information taken from IoTs can 
 ## What it does: 
 This is the information about what we do
 
+## Software Architecture Diagram: 
+![Software Architecture Diagram](architecture-diagram.png)
+
 ## How to use:
 This is how to use this 
 

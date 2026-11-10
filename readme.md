@@ -54,6 +54,7 @@ More details on the Transformation steps:
 
 Guesses the electricity price for each 15-minute slot and decides whether to buy, sell or wait.
 
+![Part 6 diagram](assets/DAS-part6-dia.png)
 
 | Component | Description |
 | --- | --- |

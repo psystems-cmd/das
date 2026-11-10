@@ -46,6 +46,11 @@ Data Engineering works on the shared database layout, as well as the data pipeli
 | **Cron Job** | Starts the pipeline every 15 minutes, after the fetchers have run. Never touches the database itself. |
 
 
+More details on the Transformation steps: 
+<img width="2205" height="1931" alt="image" src="https://github.com/user-attachments/assets/5f87b470-1e3f-4419-8c23-a6d99a0bd1f3" />
+
+
+
 ## PART 8 - Application Layer
 
 Users log in, view results, link a trading account, set limits/stop-loss and start or pause trading.

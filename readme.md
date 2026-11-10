@@ -1,10 +1,15 @@
 # DAS - Data-Automated Speculation 
 
 ## About the project: 
-With this project we're looking to find out how information taken from IoTs can enrich the prediction of things that we could use to trade. 
+DAS (Data-automated speculation) uses live data from solar panels to predict electricity prices and trade on them automatically. 
+With this project we're looking to find out how information taken from IoTs can enrich the prediction for the purposes of speculation.  
 
 ## What it does: 
-This is the information about what we do
+- Collects live data from solar panels across Germany
+- Predicts electricity prices every 15 minutes
+- Trades automatically when it expects a profit
+- Tests its predictions on past data
+- Shows results on a live dashboard
 
 ## Software Architecture Diagram: 
 ![Software Architecture Diagram](working-process/architecture-diagram.png)

@@ -72,6 +72,28 @@ Guesses the electricity price for each 15-minute slot and decides whether to buy
 **Tests:** no trade on missing data; only approved rules are used; expired proposals are never sent.
 
 
+## PART 7 - Testing and Checking
+
+Decides which rules may trade, then checks them every day.
+
+| Component | Description |
+| --- | --- |
+| **Timer** | Starts testing after each training, and the daily check every day. |
+| **Clean data** | Past data from Part 5. |
+| **Rules file** | New rules from Part 6. |
+| **Testing program** | Replays past months with the new rules, which never see the prices they're guessing. Approves them only if they beat version A, profit after costs and stay within the daily loss limit. |
+| **Test results** | Every score and daily check. |
+| **Daily check program** | Compares real results with test results. If they're clearly worse, it pauses trading. |
+| **Real trades (Part 8)** | The trades actually made. |
+| **Worker (Part 8)** | Pauses trading when asked. |
+
+**Reliability:** if the daily check hasn't run for 24 hours, trading pauses. Testing can run a few days late; the current rules keep trading meanwhile. Every test, check and pause is logged.
+
+**Language:** Python, reusing Part 6's code, so we test exactly what trades.
+
+**Tests:** rules that fail can't trade; a test using future data fails; bad results or a missed check pause trading.
+
+
 ## PART 8 - Application Layer
 
 Users log in, view results, link a trading account, set limits/stop-loss and start or pause trading.

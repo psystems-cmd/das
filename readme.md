@@ -23,6 +23,31 @@ This first diagram focuses on data recollection. There are 2 main data sources: 
 | **Fetcher** | Retrieves public weather and price data and records the source and retrieval time. |
 | **Raw Data Store** | Preserves raw records from the Fetcher and Listener for later processing. |
 
+## PART 8 - Application Layer
+
+Users log in, view results, link a trading account, set limits/stop-loss and start or pause trading.
+
+![Application Layer](assets/das-application-layer-labels-20261110-180759-0001.png)
+
+| Component | Description |
+| --- | --- |
+| **Caddy** | Provides HTTPS access. |
+| **Web Interface** | Displays results and trading controls. |
+| **FastAPI Backend** | Checks account permissions, saves settings and protects credentials server-side. |
+| **Worker / Scheduler** | Checks limits and expiry. Its trading adapter submits/cancels orders and tracks fills. |
+| **PostgreSQL Database** | Stores proposals, settings, orders and event logs. |
+| **Trading Platform** | Holds the linked account and broker-managed stop-loss, which remains active during DAS outages where supported. Execution prices are not guaranteed. |
+
+### How it runs
+
+Docker Compose runs DAS on one Linux server. Stored proposals trigger the worker; 15 minutes is the delivery duration. Pause, invalid inputs, exceeded limits, missing stop-loss protection or database failure block new entries. Unique command IDs and broker-state checks prevent duplicate orders; restart requires explicit resume.
+
+**Availability target:** 99.9% monthly for web UI/control API, checked externally. The server remains a single failure point.
+
+### Planned tests
+
+`pytest` with a simulated broker in GitHub Actions: login/account isolation, settings, safety checks, order/fill tracking and duplicate prevention. Provider integration test: stop-loss remains active after DAS disconnects.
+
 ## How to use:
 This is how to use this 
 

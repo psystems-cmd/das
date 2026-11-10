@@ -28,6 +28,24 @@ This first diagram focuses on data recollection. There are 2 main data sources: 
 | **Fetcher** | Retrieves public weather and price data and records the source and retrieval time. |
 | **Raw Data Store** | Preserves raw records from the Fetcher and Listener for later processing. |
 
+
+## PART 2 - Data Engineering
+Data Engineering works on the shared database layout, as well as the data pipeline that tursn raw panel, market and weather data into one clean row per 15 min slot (the "Slot"). These are then turned into prediction inputs (or "features" in ML language). 
+
+<img width="2180" height="1752" alt="image" src="https://github.com/user-attachments/assets/5308ba84-4ab1-4f19-8cf3-47b223c27373" />
+
+| Component | Description |
+| --- | --- |
+| **Database** | One PostgreSQL database with the TimescaleDB extension (by TigerData) for fast time queries. The only shared place: all parts read and write here, never to each other. All times stored in UTC. |
+| **Raw Data (schema `raw`)** | Exactly what arrived, never edited. `raw_readings` (panel messages), `market_raw` (prices and forecasts, every version kept with the time it was fetched), `weather_raw` (weather per panel location). Written by the listener and fetchers; the table layout is defined by Data Engineering. |
+| **Clean (schema `clean`)** | Tidied data. `panels` is the ID card of each panel (address, location, size, correction factor), filled once by hand. `slots` holds one tidy row per panel per 15-minute block: average power, share of full sun, quality flags. |
+| **Results (schema `results`)** | Everything calculated. `model_inputs` is the card of clues the model gets for each upcoming 15-minute block. `pipeline_runs` logs every pipeline run. `predictions` and `backtest_runs` are written by the prediction team. |
+| **Transform Pipeline** | Python program that starts, runs for a few seconds and stops. Reads new raw data, processes it in memory and writes the results back. Consists of the cleaner and the builder. |
+| **Cleaner** | Turns raw readings into `slots`: groups them into 15-minute blocks, flags gaps and impossible values, makes panels comparable (per size, share of full sun) and adds the market and weather data that was known at that time. |
+| **Builder** | Turns `slots` into `model_inputs`: share of full sun now, trend over the last hour, surprise versus forecast, day-ahead price, official solar forecast, time of day and weekday. |
+| **Cron Job** | Starts the pipeline every 15 minutes, after the fetchers have run. Never touches the database itself. |
+
+
 ## PART 8 - Application Layer
 
 Users log in, view results, link a trading account, set limits/stop-loss and start or pause trading.

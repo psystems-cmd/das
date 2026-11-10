@@ -122,32 +122,28 @@ Docker Compose runs DAS on one Linux server. Stored proposals trigger the worker
 
 `pytest` with a simulated broker in GitHub Actions: login/account isolation, settings, safety checks, order/fill tracking and duplicate prevention. Provider integration test: stop-loss remains active after DAS disconnects.
 
-## How to use:
-This is how to use this 
+## Limits and safety
 
-## on the safety of our automations:
-They are neither safe nor compliant thank you. 
+**Limits**
+- A few solar panels can't show the weather for all of Germany, so our signal may be weak.
+- We start with only weeks of panel data, so early results are uncertain.
+- Professional traders already use satellite forecasts, so our advantage may be small or zero.
+- What worked in the past can stop working, which is why we check every day (Part 7).
+- Everything runs on one server. If it fails, trading stops (Part 8).
 
+**Safety**
+- Real money is at risk. A daily loss limit, a stop-loss at the broker and a pause button keep losses small (Part 8).
+- We never trade on missing, late or unapproved data (Parts 6 and 7).
+- Panel readings can show when people are home, so we store power readings only, with no owner details.
+- Passwords and broker keys stay on the server and are never logged.
+- Trading energy is regulated. Before trading real money, we would need legal advice.
 
-Credits to Pasca1, T0ny, Const1 , Nanda 
-Mentored by Kit and Adam# das
+---
 
+<sub>**Credits:** Pasca1, T0ny, Const1, Nanda. Mentored by Kit and Adam.</sub>
 
-Owners:
-
-Data collector Tony / Secondary Pascal
-Listener, fetchers, API access
-1, 2
-
-Data engineer Pascal / Secondary Nanda
-Database, cleaner, features
-3, 4, 5
-
-Modeller Nanda / Secondary Constantin
-Models A and B, backtest, the thesis answer
-6, 7
-
-Application Layer Constantin / Secondary Tony
-Docker, scheduler, tests, 
-8, How it runs
-
+<sub>**Owners**</sub><br>
+<sub>Parts 1 and 2: Tony, data collector (listener, fetchers, API access)</sub><br>
+<sub>Parts 3 to 5: Pascal, data engineer (database, cleaner, features)</sub><br>
+<sub>Parts 6 and 7: Nanda, modeller (models A and B, backtest)</sub><br>
+<sub>Part 8: Constantin, application layer (Docker, scheduler, tests)</sub>

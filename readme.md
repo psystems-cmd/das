@@ -50,6 +50,27 @@ More details on the Transformation steps:
 <img width="2205" height="1931" alt="image" src="https://github.com/user-attachments/assets/5f87b470-1e3f-4419-8c23-a6d99a0bd1f3" />
 
 
+## PART 6 - Price Forecast
+
+Guesses the electricity price for each 15-minute slot and decides whether to buy, sell or wait.
+
+
+| Component | Description |
+| --- | --- |
+| **Timer** | Starts training once a month and forecasting every 15 minutes. |
+| **Clean data** | Prices, weather and solar panel readings from Part 5. |
+| **Training program** | Learns rules from past data, e.g. "darker panels than forecast means higher prices". Version A uses public data only; version B adds our panels. |
+| **Rules file** | Stores the rules. Only rules approved by Part 7 are used. |
+| **Forecast program** | Guesses the price and decides. Only trades if the expected profit beats the costs. |
+| **Trade proposals** | Each decision: buy or sell, amount, price limit, expiry, and which rules made it. |
+| **Worker (Part 8)** | Places the trades. |
+
+**Reliability:** a missed trade costs nothing, a bad trade costs money. So if data is missing or anything fails, nothing is traded. Target: 99.9%, the most the single server in Part 8 allows. Training can run a few days late. Every forecast and error is logged; passwords and keys never are.
+
+**Language:** Python (pandas, scikit-learn, LightGBM): the standard for data work, and Part 8 uses it too. Rust is faster, but speed doesn't matter when we decide every 15 minutes.
+
+**Tests:** no trade on missing data; only approved rules are used; expired proposals are never sent.
+
 
 ## PART 8 - Application Layer
 

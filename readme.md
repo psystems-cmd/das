@@ -13,6 +13,16 @@ This is the information about what we do
 This first diagram focuses on data recollection. There are 2 main data sources: a solar panel and open-source public weather forecasts and energy prices.
 ![Data_Ingestion_Architecture](to-be-reviewed/DataIngestionArchitecture.png)
 
+| Component | Description |
+| --- | --- |
+| **Solar Equipment** | Publishes local solar readings to an MQTT topic. |
+| **MQTT Broker** | Receives solar readings and forwards them to subscribers. |
+| **Listener** | Subscribes to the MQTT topic and records each reading with its reception time. |
+| **Open-Meteo API** | Provides weather forecasts for the selected location. |
+| **Wholesale Electricity Price Source** | Provides market prices. SMARD is a candidate. |
+| **Fetcher** | Retrieves public weather and price data and records the source and retrieval time. |
+| **Raw Data Store** | Preserves raw records from the Fetcher and Listener for later processing. |
+
 ## How to use:
 This is how to use this 
 

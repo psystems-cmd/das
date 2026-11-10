@@ -9,6 +9,10 @@ This is the information about what we do
 ## Software Architecture Diagram: 
 ![Software Architecture Diagram](working-process/architecture-diagram.png)
 
+## PART 1 - Data Ingestion Architecture Diagram: 
+This first diagram focuses on data recollection. There are 2 main data sources: a solar panel and open-source public weather forecasts and energy prices.
+![Data_Ingestion_Architecture](to-be-reviewed/DataIngestionArchitecture.png)
+
 ## How to use:
 This is how to use this 
 

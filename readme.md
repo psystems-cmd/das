@@ -77,6 +77,8 @@ Guesses the electricity price for each 15-minute slot and decides whether to buy
 
 Decides which rules may trade, then checks them every day.
 
+![Part 7 diagram](assets/DAS-part7-dia.png)
+
 | Component | Description |
 | --- | --- |
 | **Timer** | Starts testing after each training, and the daily check every day. |

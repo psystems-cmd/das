@@ -28,6 +28,44 @@ This first diagram focuses on data recollection. There are 2 main data sources: 
 | **Fetcher** | Retrieves public weather and price data and records the source and retrieval time. |
 | **Raw Data Store** | Preserves raw records from the Fetcher and Listener for later processing. |
 
+## Data Sources
+
+### Open-Meteo
+
+| Setting | Proposed choice |
+| --- | --- |
+| Data | Temperature, cloud cover and solar radiation forecasts |
+| Location | Berlin for testing; actual panel location to be confirmed |
+| Resolution | Hourly |
+| Period | Current day for the first experiment |
+| Format | JSON |
+
+### SMARD
+
+| Setting | Proposed choice |
+| --- | --- |
+| Data | Day-ahead wholesale electricity prices |
+| Market area | Germany–Luxembourg |
+| Unit | €/MWh |
+| Resolution | 15-minute intervals, to be verified through the API |
+| Period | Dates selected for the experiment |
+| Format | JSON |
+
+### Solar Equipment
+
+| Setting | Proposed choice |
+| --- | --- |
+| Data | Measured electrical power, measurement time and equipment ID |
+| Location | Actual panel location, to be confirmed |
+| Unit | Watts (W) for electrical power |
+| Delivery | MQTT messages received by the Listener |
+| Frequency | Depends on the publishing equipment; to be confirmed |
+| Format | JSON proposed; actual message format to be confirmed |
+
+The Fetcher adds the source and retrieval time to each API response.
+The Listener adds the reception time to each solar message.
+Original timestamps and units are also preserved if they are provided by the source.
+
 
 ## PART 2 - Data Engineering
 Data Engineering works on the shared database layout, as well as the data pipeline that tursn raw panel, market and weather data into one clean row per 15 min slot (the "Slot"). These are then turned into prediction inputs (or "features" in ML language). 
